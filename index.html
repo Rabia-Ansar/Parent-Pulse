@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>ParentPulse Dashboard</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="css/style.css">
+   </head>
+   <body>
+      <!--  Mobile TopBar  -->
+      <div class="mobile-topbar">
+         <img src="images/logo.png" class="mobile-logo" alt="ParentPulse">
+         <button class="btn btn-outline-secondary"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar">
+         <i class="bi bi-list"></i>
+         </button>
+      </div>
+      <!--  SideBar  -->
+      <div class="sidebar" id="sidebar">
+         <!-- Logo -->
+         <div class="w-100 text-center">
+            <img src="images/logo-web.png" class="logo-icon" alt="Icon">
+            <img src="images/logo.png" class="logo-full" alt="ParentPulse">
+         </div>
+         <!-- Toggle on web-->
+         <div class="position-relative ">
+            <div class="position-absolute toggle-btn" onclick="toggleSidebar()">
+               <i class="bi bi-chevron-double-right"></i>
+            </div>
+         </div>
+         <!-- Nav on web -->
+         <ul class="nav flex-column w-100 mt-4 sidebar-menu">
+            <li class="nav-item mx-3">
+               <a class="nav-link "
+                  data-bs-toggle="tab"
+                  href="#homeTab">
+               <i class="fa-thin fa-house"></i>
+               <i class=""><img src="images/Home.png"></i>
+               <span class="nav-text">Home</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#tasksTab">
+               <img src="images/task.png" alt="task icon" class="img-fluid">
+               <span class="nav-text">Tasks</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#reportsTab">
+               <img src="images/analytics.png" alt="analytics" class="img-fluid">
+               <span class="nav-text">Reports</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link active"
+                  data-bs-toggle="tab"
+                  href="#comment">
+               <i class="bi bi-chat-left-dots"></i>
+               <span class="nav-text">Comments</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#">
+               <img src="images/chat.png" alt="chat icon" class="img-fluid">
+               <span class="nav-text">Chat</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#">
+               <img src="images/3-participant.png" alt="participant icon" class="img-fluid">
+               <span class="nav-text">Participant</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#">
+               <img src="images/csr.png" alt="csr icon" class="img-fluid">
+               <span class="nav-text">CSR</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#">
+               <i class="bi bi-gear"></i>
+               <span class="nav-text">Settings</span>
+               </a>
+            </li>
+            <li class="nav-item mx-3">
+               <a class="nav-link"
+                  data-bs-toggle="tab"
+                  href="#">
+               <i class="bi bi-question-circle"></i>
+               <span class="nav-text">Help</span>
+               </a>
+            </li>
+         </ul>
+      </div>
+      <!-- Mobile Offcanvas -->
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+         <div class="offcanvas-header">
+            <img src="images/logo.png" width="160">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+         </div>
+         <div class="offcanvas-body">
+            <ul class="nav flex-column">
+               <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#homeTab">
+                  <i class="bi bi-house me-2"></i> Home
+                  </a>
+               </li>
+               <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#tasksTab">
+                  <i class="bi bi-clipboard me-2"></i> Tasks
+                  </a>
+               </li>
+               <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#reportsTab">
+                  <i class="bi bi-bar-chart me-2"></i> Reports
+                  </a>
+               </li>
+            </ul>
+         </div>
+      </div>
+      <!-- Content of tabs -->
+      <div class="content">
+         <div class="tab-content">
+            <div class="tab-pane fade" id="homeTab">
+               <h3>Home</h3>
+            </div>
+            <div class="tab-pane fade" id="tasksTab">
+               <h3>Tasks</h3>
+            </div>
+            <div class="tab-pane fade" id="reportsTab">
+               <h3>Reports</h3>
+            </div>
+            <!-- Comments tabs content -->
+            <div class="tab-pane fade show active" id="comment">
+               <div class="row">
+                  <div class="col-md-7">
+                     <h3 class="fw-semibold ms-3">Comments</h3>
+                  </div>
+                  <div class="col-lg-3 col-6">
+                     <div class="dropdown w-100 mb-3">
+                        <button class="dropdown-survey btn dropdown-toggle d-flex align-items-center w-100" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        All Pulse Survey
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                           <a class="dropdown-item" href="#">Action</a>
+                           <a class="dropdown-item" href="#">Another action</a>
+                           <a class="dropdown-item" href="#">Something else here</a>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-6">
+                     <button class="generate py-2 px-3 bg-transparent"><img src="images/download.png" class="img-fluid me-2">Generate PDF</button>
+                  </div>
+               </div>
+               <!-- line -->
+               <div class="line mt-3"></div>
+               <!-- filter -->
+               <div class="row py-3 filter-content">
+                  <div class="col-lg-8 col-md-7">
+                     <div class="row">
+                        <div class="col-lg-4 col-md-5">
+                           <div class="input-group w-100 mb-3">
+                              <span class="input-group-text bg-white border-end-0 rounded-start-3">
+                              <i class="bi bi-search text-muted"></i>
+                              </span>
+                              <input type="text"
+                                 class="form-control border-start-0 rounded-end-3"
+                                 placeholder="Search...">
+                           </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                           <div class="dropdown">
+                              <button class="btn mb-3 border w-100 dropdown-toggle d-flex align-items-center bg-white  dropdown-survey newest"
+                                 data-bs-toggle="dropdown">
+                              <i class="bi bi-arrow-down-up me-1"></i>
+                              Sort by: Newest
+                              </button>
+                              <ul class="dropdown-menu">
+                                 <li><a class="dropdown-item" href="#">Newest</a></li>
+                                 <li><a class="dropdown-item" href="#">Oldest</a></li>
+                                 <li><a class="dropdown-item" href="#">Unread</a></li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="col-lg-3 col-xl-2 col-6">
+                           <!-- Collapse -->
+                           <button class="btn btn-light border bg-white w-100 mb-3">
+                           <img src="images/arrow.png" alt="arrow" class="img-fluid me-1">
+                           Collapse all
+                           </button>
+                        </div>
+                        <div class="col-lg-3 col-md-5">
+                           <!-- Mark Read -->
+                           <button class="btn btn-light border w-100 bg-white mb-3">
+                           <img src="images/tick.png" class="img-fluid me-1">
+                           Mark all read
+                           </button>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-lg-4 col-md-5">
+                     <div class="row filter">
+                        <div class="col-lg-4 col-xl-3 col-md-12">
+                           <button class="btn btn-light mb-3 border bg-white rounded-3 d-flex align-items-center gap-2 px-2 py-2 w-100">
+                           <i class="bi bi-filter"></i>
+                           <span>Filters</span>
+                           </button>
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                           <!-- AI Summary Button -->
+                           <button class="btn btn-light border bg-white rounded-3 d-flex align-items-center gap-2 px-3 py-2 summary">
+                           <img src="images/summary.png" class="img-fluid me-1">
+                           <span>AI summary (2)</span>
+                           </button>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <!-- line -->
+            <div class="line mt-1"></div>
+            <div class="row">
+               <div class="col-xl-9 col-lg-8 col-md-8 left-side py-3">
+                  <!-- pagination -->
+                  <div class="">
+                     <div class="pagination-bar px-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                           <!-- LEFT TEXT -->
+                           <div class="text-black small">
+                              1–10 of 45
+                           </div>
+                           <!-- RIGHT BUTTONS -->
+                           <div class="btn-group btn-group-sm">
+                              <button class="btn border bg-white pagination-btn disabled">
+                              <i class="bi bi-chevron-left"></i>
+                              </button>
+                              <div class="p-1"></div>
+                              <button class="btn border bg-white pagination-btn">
+                              <i class="bi bi-chevron-right"></i>
+                              </button>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- accordian -->
+                     <div class="py-3 accordian-content">
+                        <div class="accordion" id="accordionPanelsStayOpenExample">
+                           <!-- accordian 1 -->
+                           <div class="accordion-item mb-3 border-0">
+                              <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                    <div>
+                                       <div class="p-2">
+                                          <h5 class=" mb-1 d-flex align-items-center">
+                                             Word Cloud
+                                          </h5>
+                                          <p class="accordian-heading p-0">The more often a word is mentioned, the bigger and bolder it appears. 
+                                             Commonly used words are not displayed.
+                                          </p>
+                                       </div>
+                                    </div>
+                                 </button>
+                              </h2>
+                              <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse " aria-labelledby="panelsStayOpen-headingOne">
+                                 <div class="accordion-body">
+                                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s
+                                 </div>
+                              </div>
+                           </div>
+                           <!-- accordian 2 -->
+                           <div class="accordion-item mb-3 border-0 rounded">
+                              <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                                 <button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                                    <div>
+                                       <div class="d-flex align-items-center">
+                                          <span class="badge parent text-primary mb-2">Parent</span>
+                                          <h5 class="fw-semibold main-heading mb-1 d-flex align-items-center ms-2">
+                                             Cortland Armor
+                                             <span class="purple-dot"></span>
+                                          </h5>
+                                       </div>
+                                       <div class="date small d-flex gap-3">
+                                          <span class="break d-flex align-items-center">
+                                             <img src="images/calender.png" class="img-fluid me-2" alt="calender">
+                                             <div>Tue, Oct 13, 2025</div>
+                                          </span>
+                                          <a href="#" class="break text-decoration-none d-flex align-items-center">
+                                             <img src="images/survey.png" class="img-fluid me-2" alt="survey icon">
+                                             <div>View survey</div>
+                                          </a>
+                                          <span class="badge promoter d-flex align-items-center">Promoter</span>
+                                       </div>
+                                    </div>
+                                 </button>
+                              </h2>
+                              <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingTwo">
+                                 <!-- accordian body -->
+                                 <div class="accordion-body">
+                                    <!-- SECTION 1 -->
+                                    <div class="py-3 section-divider">
+                                       <p class="heading mb-2">
+                                          Please briefly describe why you provided that score:
+                                          <span class="purple-dot"></span>
+                                       </p>
+                                       <p class="heading text-muted mb-3">
+                                          There is a constant pulse of teaching and modeling a Biblical worldview in every aspect of CVCS.
+                                          Our kiddos are learning about Jesus in every subject they learn. What an incredibly important
+                                          thread which weaves through all interactions at school
+                                       </p>
+                                       <div>
+                                          <img src="images/dots.png" alt="three dots">
+                                       </div>
+                                       <div class="d-flex justify-content-end gap-1 text-muted small">
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <img src="images/profile.png" class="img-fluid me-1">Assign comment
+                                          </a>
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <i class="bi bi-plus-lg me-1"></i>Add tag
+                                          </a>
+                                       </div>
+                                    </div>
+                                    <!-- SECTION 2 -->
+                                    <div class="py-3 section-divider">
+                                       <p class="heading mb-2">
+                                          Please briefly describe why you provided that score:
+                                          <span class="purple-dot"></span>
+                                       </p>
+                                       <p class="heading text-muted mb-3">
+                                          There is a constant pulse of teaching and modeling a Biblical worldview in every aspect of CVCS.
+                                          Our kiddos are learning about Jesus in every subject they learn. What an incredibly important
+                                          thread which weaves through all interactions at school
+                                       </p>
+                                       <div>
+                                          <img src="images/dots.png" alt="three dots">
+                                       </div>
+                                       <div class="d-flex justify-content-end gap-1 text-muted small">
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <img src="images/profile.png" class="img-fluid me-1 geist-regular">Assign comment
+                                          </a>
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <i class="bi bi-plus-lg me-1"></i>Add tag
+                                          </a>
+                                       </div>
+                                    </div>
+                                    <div class="line mb-3"></div>
+                                    <!-- footer -->
+                                    <div class="action-bar justify-content-between align-items-center flex-wrap">
+                                       <div class="gap-2 mb-1 footer">
+                                          <div class="d-flex gap-2 mb-3 justify-content-evenly">
+                                             <button class="reply btn d-flex align-items-center text-white">
+                                             <img src="images/rply-icon.png" alt="reply icon" class="img-fluid me-1">Reply all
+                                             </button>
+                                             <button class="px-3 foward btn btn-outline-secondary">
+                                             <img src="images/forward.png" alt="forward icon" class="img-fluid me-1">Forward all
+                                             </button>
+                                          </div>
+                                          <button class="px-3 foward btn btn-outline-secondary mb-3">
+                                          <img src="images/note.png" alt="note icon" class="img-fluid me-1">Add note
+                                          </button>
+                                       </div>
+                                       <div class="dropdown mbl-assign-comment mb-3">
+                                          <button class="foward mbl-assign-comment btn assign-comment dropdown-toggle"
+                                             data-bs-toggle="dropdown">
+                                          <img src="images/profile-icon.png" alt="profile icon" class="img-fluid me-1"></i>Assign all comments
+                                          </button>
+                                          <ul class="dropdown-menu">
+                                             <li><a class="dropdown-item" href="#">User 1</a></li>
+                                             <li><a class="dropdown-item" href="#">User 2</a></li>
+                                          </ul>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <!-- accordian 3 -->
+                           <div class="accordion-item mb-3 border-0">
+                              <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+                                    <div>
+                                       <div class="d-flex align-items-center">
+                                          <span class="badge parent text-primary mb-2">Parent</span>
+                                          <h5 class="fw-semibold main-heading mb-1 d-flex align-items-center ms-2">
+                                             Brianna DeBrucky
+                                             <span class="purple-dot"></span>
+                                          </h5>
+                                       </div>
+                                       <div class="date small d-flex gap-3">
+                                          <span class="break d-flex align-items-center">
+                                             <img src="images/calender.png" class="img-fluid me-2" alt="calender">
+                                             <div>Tue, Oct 13, 2025</div>
+                                          </span>
+                                          <a href="#" class="break text-decoration-none d-flex align-items-center">
+                                             <img src="images/survey.png" class="img-fluid me-2" alt="survey icon">
+                                             <div>View survey</div>
+                                          </a>
+                                          <span class="badge promoter d-flex align-items-center">Promoter</span>
+                                       </div>
+                                    </div>
+                                 </button>
+                              </h2>
+                              <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingThree">
+                                 <!-- accordian body 3 -->
+                                 <div class="accordion-body">
+                                    <!-- SECTION 1 -->
+                                    <div class="py-3 section-divider">
+                                       <p class="heading mb-2">
+                                          Please briefly describe why you provided that score:
+                                          <span class="purple-dot"></span>
+                                       </p>
+                                       <p class="heading text-muted mb-3">
+                                          There is a constant pulse of teaching and modeling a Biblical worldview in every aspect of CVCS.
+                                          Our kiddos are learning about Jesus in every subject they learn. What an incredibly important
+                                          thread which weaves through all interactions at school
+                                       </p>
+                                       <div>
+                                          <img src="images/dots.png" alt="three dots">
+                                       </div>
+                                       <div class="d-flex justify-content-end gap-1 text-muted small">
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <img src="images/profile.png" class="img-fluid me-1">Assign comment
+                                          </a>
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <i class="bi bi-plus-lg me-1"></i>Add tag
+                                          </a>
+                                       </div>
+                                    </div>
+                                    <!-- SECTION 2 -->
+                                    <div class="py-3 section-divider">
+                                       <p class="heading mb-2">
+                                          Please briefly describe why you provided that score:
+                                          <span class="purple-dot"></span>
+                                       </p>
+                                       <p class="heading text-muted mb-3">
+                                          There is a constant pulse of teaching and modeling a Biblical worldview in every aspect of CVCS.
+                                          Our kiddos are learning about Jesus in every subject they learn. What an incredibly important
+                                          thread which weaves through all interactions at school
+                                       </p>
+                                       <div>
+                                          <img src="images/dots.png" alt="three dots">
+                                       </div>
+                                       <div class="d-flex justify-content-end gap-1 text-muted small">
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <img src="images/profile.png" class="img-fluid me-1 geist-regular">Assign comment
+                                          </a>
+                                          <a href="#" class="right-bottom text-decoration-none text-muted geist-regular pe-2">
+                                          <i class="bi bi-plus-lg me-1"></i>Add tag
+                                          </a>
+                                       </div>
+                                    </div>
+                                    <div class="line mb-3"></div>
+                                    <!-- footer -->
+                                    <div class="action-bar justify-content-between align-items-center flex-wrap">
+                                       <div class="gap-2 mb-1 footer">
+                                          <div class="d-flex gap-2 mb-3 justify-content-evenly">
+                                             <button class="reply btn d-flex align-items-center text-white">
+                                             <img src="images/rply-icon.png" alt="reply icon" class="img-fluid me-1">Reply all
+                                             </button>
+                                             <button class="px-3 foward btn btn-outline-secondary">
+                                             <img src="images/forward.png" alt="forward icon" class="img-fluid me-1">Forward all
+                                             </button>
+                                          </div>
+                                          <button class="px-3 foward btn btn-outline-secondary mb-3">
+                                          <img src="images/note.png" alt="note icon" class="img-fluid me-1">Add note
+                                          </button>
+                                       </div>
+                                       <div class="dropdown mbl-assign-comment mb-3">
+                                          <button class="foward mbl-assign-comment btn assign-comment dropdown-toggle"
+                                             data-bs-toggle="dropdown">
+                                          <img src="images/profile-icon.png" alt="profile icon" class="img-fluid me-1"></i>Assign all comments
+                                          </button>
+                                          <ul class="dropdown-menu">
+                                             <li><a class="dropdown-item" href="#">User 1</a></li>
+                                             <li><a class="dropdown-item" href="#">User 2</a></li>
+                                          </ul>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-xl-3 col-lg-4 col-md-4 right-side">
+                  <!-- Tabs Section -->
+                  <ul class="nav nav-pills d-flex align-items-center" id="history-tabs" role="tablist">
+                     <li class="nav-item bg-white" role="presentation">
+                        <a class="nav-link right-tab bg-white fw-semibold p-2 mb-0" id="ai-summary-tab" data-bs-toggle="pill" href="#ai-summary" role="tab" aria-controls="ai-summary" aria-selected="true">AI Summary</a>
+                     </li>
+                     <li class="nav-item bg-white" role="presentation">
+                        <a class="nav-link right-tab bg-white fw-semibold p-2 mb-0 active" id="history-tab" data-bs-toggle="pill" href="#history" role="tab" aria-controls="history" aria-selected="false">History (2)</a>
+                     </li>
+                     <i class="bi bi-arrows-angle-expand mx-3"></i>
+                     <i class="bi bi-x-lg"></i>
+                  </ul>
+                  <div class="line"></div>
+                  <!-- Tabs Content -->
+                  <div class="tab-content" id="history-tabs-content">
+                     <!-- AI Summary -->
+                     <div class="tab-pane fade" id="ai-summary" role="tabpanel" aria-labelledby="ai-summary-tab">
+                     </div>
+                     <!-- History Tab -->
+                     <div class="tab-pane fade show active" id="history" role="tabpanel" aria-labelledby="history-tab">
+                        <!-- Delete Button -->
+                        <div class="d-flex mb-3 mt-1">
+                           <div class="form-check">
+                              <input class="form-check-input" type="checkbox" id="deleteCheckbox" disabled>
+                              <label class="form-check-label" for="deleteCheckbox">
+                              Delete
+                              </label>
+                           </div>
+                        </div>
+                        <!-- card 1 -->
+                        <div class="form-check mb-2">
+                           <input class="form-check-input checkbox-field" type="checkbox" id="checkboxCard" onclick="toggleDeleteButton()">
+                           <div class="side-tab px-3 py-2">
+                              <div class="card-header d-flex justify-content-between">
+                                 <h6 class="fw-medium mb-2">Improvement Plan</h6>
+                              </div>
+                              <div class="card-body">
+                                 <div class="d-flex justify-content-between mb-1">
+                                    <div class="d-flex mb-2">
+                                       <p class="small fw-normal d-flex align-items-center m-0"><img src="images/calender.png" alt="calender icon" class="img-fluid me-1">
+                                       <div class="d-flex align-items-center pe-1 m1 time">1 minute ago</div>
+                                       </p>
+                                       <p class="small fw-normal d-flex align-items-center m-0"><i class="bi bi-lock me-1  ps-1"></i>
+                                       <div class="d-flex align-items-center m1">private</div>
+                                       </p>
+                                    </div>
+                                    <a href="#" class="text-decoration-none text-black"><i class="bi bi-chevron-right"></i></a>
+                                 </div>
+                                 <span class="small time-period fw-medium px-2 py-1">Time period: Last 30 days</span> 
+                              </div>
+                           </div>
+                        </div>
+                        <!-- card 2 -->
+                        <div class="form-check">
+                           <input class="form-check-input checkbox-field" type="checkbox" id="checkboxCard" onclick="toggleDeleteButton()">
+                           <div class="side-tab px-3 py-2">
+                              <div class="card-header d-flex justify-content-between">
+                                 <h6 class="fw-medium mb-2">AI summary 13.08.25</h6>
+                              </div>
+                              <div class="card-body">
+                                 <div class="d-flex justify-content-between">
+                                    <div class="">
+                                       <p class="small fw-normal m1 time pe-1 mb-1"><img src="images/calender.png" alt="calender icon" class="img-fluid pe-2">Tue, 13 Oct, 2025</p>
+                                       <p class="small fw-normal ps-1 m1"><img src="images/3-participant.png" alt="participant" class="img-fluid pe-2">3 participants</p>
+                                    </div>
+                                    <a href="#" class="text-decoration-none text-black"><i class="bi bi-chevron-right"></i></a>
+                                 </div>
+                                 <span class="small time-period fw-medium px-2 py-1 d-block-inline">Time period: Tue, 13 Oct, 2025</span>
+                                 <div class="pt-2"></div>
+                                 <span class="small time-period fw-medium px-2 py-1 mt-2">Assign: Ben Miller</span> 
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="https://kit.fontawesome.com" crossorigin="anonymous"></script>
+      <script src="js/script.js"></script>
+   </body>
+</html>
